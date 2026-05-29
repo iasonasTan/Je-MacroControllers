@@ -25,10 +25,10 @@ void test(string device){
 		}
 		writefln("Pressed key with code: %d.", event.code);
 
-        const string inp = readln().chomp();
-        if(inp == "q") {
-            break;
-        }
+        // const string inp = readln().chomp();
+        // if(inp == "q") {
+        //     break;
+        // }
 	}
     close(fd);
 }

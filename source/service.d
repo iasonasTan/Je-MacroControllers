@@ -10,6 +10,8 @@ import events.manager;
 import core.sys.linux.unistd;
 import core.sys.linux.fcntl;
 import input.linux_input;
+//import core.sys.linux.sys.ioctl;
+import core.sys.posix.sys.ioctl;
 
 int startService(ParameterManager params) {
 	// Open device
@@ -24,6 +26,9 @@ int startService(ParameterManager params) {
 		writeln("Help: Make sure your user is in group 'input'");
 		return -1;
 	}
+
+	// Steal device
+	ioctl(fd, EVIOCGRAB, cast(void*)1);
 
 	// Load events
 	const string configuration_file_path = params.get(EVENTS_CONFIG_PATH_IDX);
@@ -45,13 +50,19 @@ int startService(ParameterManager params) {
 			writeln("Aborting.");
 			return -1;
 		}
+
+		// Check if action was key_down
+		if(event.type != EV_KEY || event.value != 1) {
+			continue;
+		}
+
 		// Log what it returned
 		writefln("Pressed key with code: %d.", event.code);
 		// Get related command and check if it's not null
 		string action = eventManager.getAction(event.code);
 		if(action !is null) {
 			// Execute related command and write it's output
-			auto r = executeShell(eventManager.getAction(event.code));
+			auto r = executeShell(action);
 			writeln("Executed command returned exit code " ~ r.status.to!string);
 		}
 	}
