@@ -39,3 +39,7 @@ Debian:
 ```
 sudo apt-get install sdl2
 ```
+
+# Getting started
+I've designed this program with just one rule: User isn't gonna read any documentation or manuals.
+So the only thing user has to do is to execute the program and it will tell him what's going wrong until he writes a valid command.
