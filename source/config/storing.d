@@ -42,7 +42,3 @@ int startConfig(ParameterManager params) {
     }
     return 0;
 }
-
-int startConfigGui(ParameterManager params) {
-	return 0;
-}

@@ -21,11 +21,10 @@ int main(string[] args) {
 	switch(params.get(WHERE_ACTION)) {
 		case ACTION_START: return startService(params);
 		case ACTION_CONFIG: return startConfig(params);
-		case ACTION_CONFIG_GUI: return startConfigGui(params);
 		default:
 			writefln(
-				"Error: expected '%s', '%s' or '%s' as first argument.",
-				ACTION_START, ACTION_CONFIG, ACTION_CONFIG_GUI
+				"Error: expected '%s' or '%s' as first argument.",
+				ACTION_START, ACTION_CONFIG
 			);
 	}
 

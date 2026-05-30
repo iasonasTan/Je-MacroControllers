@@ -10,7 +10,6 @@ import events.manager;
 import core.sys.linux.unistd;
 import core.sys.linux.fcntl;
 import input.linux_input;
-//import core.sys.linux.sys.ioctl;
 import core.sys.posix.sys.ioctl;
 
 int startService(ParameterManager params) {

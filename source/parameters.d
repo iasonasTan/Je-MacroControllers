@@ -14,7 +14,7 @@ immutable int EVENTS_CONFIG_PATH_IDX = 3;
 
 // Action 2
 immutable string ACTION_CONFIG       = "configure";
-immutable string ACTION_CONFIG_GUI   = "configure_gui";
+
 // Action 2 parameters
 immutable int WHERE_WHAT_CONFIG      = 2;
 // Action 2 parameter valid values
