@@ -22,6 +22,22 @@ If you use the wrong device, you may lose control over your computer until you r
 **Be careful with which device you use**, allways check them using `evtest` or the app's `evtest` alternative before starting service.
 But if you didn't add the app on startup apps, after a restart the device will be free again.
 
-# Getting started
+## Getting started
 I've designed this program with just one rule: the user isn't gonna read any documentation or manuals.
 So the only thing user has to do is to execute the program and it will tell him what's going wrong until he writes a valid command.
+
+## Explained project structure:
+```
+source
+├── config
+│   ├── loader.d      # Loads configuration from file
+│   └── storing.d     # Configuration helper class (will be removed)
+├── events
+│   ├── evtest.d      # A clone of evtest command, used with storing.d (will also be removed)
+│   └── manager.d     # Event-related classes and interfaces.
+├── input
+│   └── linux_input.d # Structs used to catch events.
+├── main.d            # Application entry point (checks things and starts event loop).
+├── parameters.d      # Parameter utilities (find indexes and make checks easier).
+└── service.d         # Main Service (loop and event handling using event.manager.d)
+```
