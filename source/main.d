@@ -6,6 +6,8 @@ import parameters;
 import config.storing;
 import service;
 
+// TODO: Add comments.
+
 int main(string[] args) {
 	ParameterManager params  = new ParameterManager(args);
 

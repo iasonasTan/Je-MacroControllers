@@ -7,6 +7,9 @@ import core.sys.linux.unistd;
 import core.sys.linux.fcntl;
 import input.linux_input;
 
+// TODO: Use `evtest` command. Add it as dependency.
+// TODO: Remove this module entirely.
+
 void test(string device){
     writeln("Testing device '" ~ device ~ "'");
     writeln("Press 'q' and then 'enter' to quit.");
@@ -24,11 +27,6 @@ void test(string device){
             break;
 		}
 		writefln("Pressed key with code: %d.", event.code);
-
-        // const string inp = readln().chomp();
-        // if(inp == "q") {
-        //     break;
-        // }
 	}
     close(fd);
 }

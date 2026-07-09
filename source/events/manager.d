@@ -1,5 +1,7 @@
 module events.manager;
 
+// TODO: Write documentation
+
 public final class EventManager {
     private string[int] events;
 

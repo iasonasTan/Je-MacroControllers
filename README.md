@@ -27,7 +27,7 @@ I've designed this program with just one rule: the user isn't gonna read any doc
 So the only thing user has to do is to execute the program and it will tell him what's going wrong until he writes a valid command.
 
 ## Explained project structure:
-```
+```bash
 source
 ├── config
 │   ├── loader.d      # Loads configuration from file
@@ -40,4 +40,18 @@ source
 ├── main.d            # Application entry point (checks things and starts event loop).
 ├── parameters.d      # Parameter utilities (find indexes and make checks easier).
 └── service.d         # Main Service (loop and event handling using event.manager.d)
+```
+
+## Developer tips
+
+I highly suggest you to create a `test.sh` script that runs this application configured for your system.
+
+**Please, consider adding your test script to `.gitignore`**.
+
+A nice `test.sh` may look like this:
+```bash
+#!/bin/bash
+./macro-dransformer start_service \                   # <-- Run the just-generated executable
+    /dev/input/by-id/usb-SONiX_USB_DEVICE-event-kbd \ # <-- Your device
+    /home/iasonas/.local/opt/macro/events.conf        # <-- Your configuration file
 ```

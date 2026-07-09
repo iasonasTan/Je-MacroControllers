@@ -9,6 +9,8 @@ import std.algorithm : endsWith;
 import events.evtest;
 import parameters;
 
+// TODO: This module is overengineering, <b>remove this module entirely</b>.
+
 int startConfig(ParameterManager params) {
     writeln("MCD - Configuration.");
     writeln("What would you like to config?");

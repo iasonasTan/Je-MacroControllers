@@ -4,6 +4,8 @@ extern(C):
 
 enum EVIOCGRAB = 0x40044590;
 
+// TODO: Write documentation
+
 enum : ubyte {
     EV_SYN = 0,
     EV_KEY = 1,

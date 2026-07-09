@@ -21,8 +21,8 @@ immutable int WHERE_WHAT_CONFIG      = 2;
 immutable string CONFIG_DEVICE       = "device";
 immutable string CONFIG_EVENTS       = "events";
 
-immutable string STR_RET_ERR     = "[ERROR]";
-immutable string STR_RET_UNKNOWN = "[UNKNOWN]";
+immutable string STR_RET_ERR         = "[ERROR]";
+immutable string STR_RET_UNKNOWN     = "[UNKNOWN]";
 
 public final class ParameterManager {
     private string[] args;

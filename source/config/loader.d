@@ -6,12 +6,16 @@ import std.stdio;
 import std.conv;
 import std.array;
 
+// TODO: Write documentation for this module.
+
 public final class ConfigurationLoader : EventLoader {
     private immutable string conffp;
 
     this(string cfp) {
         conffp = cfp;
     }
+
+    // TODO: Break `load()` function into multiple ones.
 
     public string[int] load() {
         string[int] events = null;

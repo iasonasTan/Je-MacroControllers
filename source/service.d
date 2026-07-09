@@ -12,6 +12,8 @@ import core.sys.linux.fcntl;
 import input.linux_input;
 import core.sys.posix.sys.ioctl;
 
+// TODO: Refactor into methods, structs, and classes, split that big function into smaller ones.
+
 int startService(ParameterManager params) {
 	// Open device
 	const string value = params.get(DEVICE_PATH_IDX);
