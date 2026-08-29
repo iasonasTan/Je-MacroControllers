@@ -2,11 +2,8 @@ import std.stdio : writeln, writefln;
 import std.string : strip;
 import std.process : executeShell;
 
-import parameters;
-import config.storing;
-import service;
-
-// TODO: Add comments.
+import parameters : ACTION_START, WHERE_ACTION, ParameterManager;
+import service : startService;
 
 int main(string[] args) {
 	ParameterManager params  = new ParameterManager(args);
@@ -22,12 +19,8 @@ int main(string[] args) {
 
 	switch(params.get(WHERE_ACTION)) {
 		case ACTION_START: return startService(params);
-		case ACTION_CONFIG: return startConfig(params);
 		default:
-			writefln(
-				"Error: expected '%s' or '%s' as first argument.",
-				ACTION_START, ACTION_CONFIG
-			);
+			writefln("Error: expected '%s' as first argument.", ACTION_START);
 	}
 
 	return 0;

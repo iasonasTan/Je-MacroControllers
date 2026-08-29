@@ -8,20 +8,11 @@ immutable int WHERE_ACTION           = 1;
 
 // Action 1
 immutable string ACTION_START        = "start_service";
-// Action 1 values
+
+// Action 1 parameters
 immutable int DEVICE_PATH_IDX        = 2;
 immutable int EVENTS_CONFIG_PATH_IDX = 3;
 
-// Action 2
-immutable string ACTION_CONFIG       = "configure";
-
-// Action 2 parameters
-immutable int WHERE_WHAT_CONFIG      = 2;
-// Action 2 parameter valid values
-immutable string CONFIG_DEVICE       = "device";
-immutable string CONFIG_EVENTS       = "events";
-
-immutable string STR_RET_ERR         = "[ERROR]";
 immutable string STR_RET_UNKNOWN     = "[UNKNOWN]";
 
 public final class ParameterManager {
