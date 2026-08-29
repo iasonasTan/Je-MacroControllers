@@ -1,13 +1,10 @@
 module config.loader;
 
-import events.manager;
-import std.file;
-import std.stdio;
-import std.conv;
-import std.array;
+import events.manager : EventLoader;
+import std.stdio : writeln, File;
 
-// TODO: Write documentation for this module.
-
+/// Loads configuration from `.config` folder
+/// and returns in as a `string[int]`
 public final class ConfigurationLoader : EventLoader {
     private immutable string conffp;
 
@@ -15,28 +12,43 @@ public final class ConfigurationLoader : EventLoader {
         conffp = cfp;
     }
 
-    // TODO: Break `load()` function into multiple ones.
-
+    /// Loads keyboard events form configuration file.
+    /// Returs: Map of format command[keycode].
     public string[int] load() {
-        string[int] events = null;
+        import std.file : exists, isFile;
+
+        // Check if file exists
         if(!exists(conffp) || !isFile(conffp)) {
-            return events;
+            return null;
         }
 
+        string[int] events;
+
+        // Open configuration file, load from it and close it.
         File eventsFile = File(conffp, "r");
+        loadFromFile(eventsFile, &events);
+        eventsFile.close();
+
+        return events;
+    }
+
+    /// Loads configuration from file to given destination (events_ptr)
+    /// params:
+    ///     eventsFile = Configuration file
+    ///     events_ptr = The destination `string[int]` to put each loaded event.
+    private void loadFromFile(File eventsFile, string[int]* events_ptr) {
+        import std.array : replace, split;
+        import std.conv : to;
+
         foreach (char[] line; eventsFile.byLine()) {
-            string[] lineSplit = (line.replace(" ", " ").to!string).split("=");
+            string[] lineSplit = (line.replace(" ", "").to!string).split("=");
             if(lineSplit.length != 2) {
                 writeln("Invalid line found in configuration: '"~line~"'");
                 continue;
             }
             writeln(lineSplit);
             int keycode = lineSplit[0].to!int;
-            events[keycode] = lineSplit[1];
+            (*events_ptr)[keycode] = lineSplit[1];
         }
-
-        eventsFile.close();
-
-        return events;
     }
 }
