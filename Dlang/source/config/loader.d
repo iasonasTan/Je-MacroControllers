@@ -39,8 +39,14 @@ public final class ConfigurationLoader : EventLoader {
     private void loadFromFile(File eventsFile, string[int]* events_ptr) {
         import std.array : replace, split;
         import std.conv : to;
+        import std.algorithm : startsWith;
+        import std.string : strip;
+        import std.range : empty;
 
         foreach (char[] line; eventsFile.byLine()) {
+            if(line.startsWith("#") || line.strip.empty) {
+                continue;
+            }
             string[] lineSplit = (line.replace(" ", "").to!string).split("=");
             if(lineSplit.length != 2) {
                 writeln("Invalid line found in configuration: '"~line~"'");
